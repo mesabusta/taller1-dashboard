@@ -23,8 +23,8 @@ app.config.suppress_callback_exceptions = True
 # Load data from csv
 def load_data():
     data = pd.read_csv("datos_energia.csv")
-    data["local_timestamp"] = pd.to_datetime(data["local_timestamp"])
-    data = data.set_index("local_timestamp")
+    data["time"] = pd.to_datetime(data["time"])
+    data = data.set_index("time")
     return data
     
 
@@ -244,4 +244,4 @@ def update_output_div(date, hour, proy):
 
 # Run the server
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", debug=True)
